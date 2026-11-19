@@ -1,12 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelector("#config").addEventListener("click", function () {
-    // openOptionsPage is the supported way to reach the settings page;
-    // window.open from a popup is not reliable in every browser.
-    if (chrome.runtime.openOptionsPage) {
-      chrome.runtime.openOptionsPage();
-    } else {
-      window.open(chrome.runtime.getURL("options.html"));
-    }
+    window.open(chrome.runtime.getURL("options.html"));
   });
 
   document.querySelector("#about").addEventListener("click", function () {

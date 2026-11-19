@@ -1,14 +1,17 @@
 {
   "name": "Video Speed Controller (KrzysD86 fork)",
   "short_name": "videospeed",
-  "version": "0.6.3.5",
+  "version": "0.6.3.6",
   "manifest_version": 2,
   "description": "Speed up, slow down, advance and rewind HTML5 audio/video with shortcuts",
   "author": "KrzysD86",
   "homepage_url": "https://github.com/KrzysD86/videospeed",
   "browser_specific_settings": {
     "gecko": {
-      "id": "videospeed@krzysd86.github.io"
+      "id": "videospeed@krzysd86.github.io",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "icons": {

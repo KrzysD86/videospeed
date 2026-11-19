@@ -25,11 +25,7 @@ var tc = {
   },
 
   // Holds a reference to all of the AUDIO/VIDEO DOM elements we've attached to
-  mediaElements: [],
-
-  // Remembers which speed each AUDIO/VIDEO element should play at, so that it
-  // survives the controller being torn down and rebuilt for the same element.
-  savedTargets: new WeakMap()
+  mediaElements: []
 };
 
 // Browsers reject playback rates outside of 0.0625 - 16.
@@ -443,7 +439,7 @@ function sameSpeed(a, b) {
 // switches to a new source (e.g. the next video in the same player).
 function initialSpeedFor(video) {
   var src = video.currentSrc;
-  var saved = tc.savedTargets.get(video);
+  var saved = video.vscSavedTarget;
   if (saved && saved.src === src) {
     // Same element, same media: the controller was just rebuilt. Carry on at
     // the speed it was already playing at.
@@ -456,9 +452,11 @@ function initialSpeedFor(video) {
 }
 
 // Records the speed a video *should* be playing at. Does not touch the video.
+// A copy is kept on the element itself (like the vsc reference) so that it
+// survives the controller being torn down and rebuilt for the same element.
 function setTargetSpeed(vsc, speed) {
   vsc.targetSpeed = speed;
-  tc.savedTargets.set(vsc.video, { src: vsc.video.currentSrc, speed: speed });
+  vsc.video.vscSavedTarget = { src: vsc.video.currentSrc, speed: speed };
 }
 
 // Detects a new source on a reused element and picks the right speed for it.
